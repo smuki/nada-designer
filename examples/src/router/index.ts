@@ -49,6 +49,14 @@ export const frameworkRoutes = [
         },
       },
       {
+        path: 'readonly',
+        name: 'readonly',
+        component: () => import('@/views/designer/readonly/index.vue'),
+        meta: {
+          title: '只读模式',
+        },
+      },
+      {
         path: 'undoHistory',
         name: 'undoHistory',
         component: () => import('@/views/designer/undoHistory/index.vue'),
