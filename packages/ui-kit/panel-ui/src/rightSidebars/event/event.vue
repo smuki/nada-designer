@@ -16,6 +16,9 @@ const selectedNode = computed(() => {
   return designer.state.selectedNode;
 });
 
+/** 只读模式：事件面板只展示，不允许修改 */
+const isReadonly = computed(() => Boolean(designer.props.readonly));
+
 // 定义事件组的类型
 type EventGroup = {
   events: EventModel[];
@@ -90,7 +93,11 @@ function handleSetValue(value: any, field: string) {
 }
 </script>
 <template>
-  <div class="ep-event-view">
+  <div
+    class="ep-event-view"
+    :class="{ 'opacity-60': isReadonly }"
+    :inert="isReadonly || undefined"
+  >
     <div v-if="selectedNode">
       <EActionEditor
         :key="selectedNode.id"

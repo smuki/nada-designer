@@ -2,6 +2,7 @@
 import '@nada-designer/manager';
 
 import { DESIGNER_CONTEXT_KEY } from '@nada-designer/hooks';
+import { pluginManager } from '@nada-designer/manager';
 import { mount } from '@vue/test-utils';
 import { beforeAll, describe, expect, it } from 'vitest';
 
@@ -14,6 +15,8 @@ import {
 } from '../helpers/mockDesigner';
 
 let AttributeView: any;
+let StyleView: any;
+let EventView: any;
 
 const AttrItemStub = {
   name: 'EAttributeItem',
@@ -26,6 +29,18 @@ beforeAll(async () => {
   ({ default: AttributeView } = await import(
     '../../rightSidebars/attribute/attribute.vue'
   ));
+  ({ default: StyleView } = await import(
+    '../../rightSidebars/style/style.vue'
+  ));
+  ({ default: EventView } = await import(
+    '../../rightSidebars/event/event.vue'
+  ));
+  // EventView 依赖注册表里的动作编辑器，这里注册一个空壳
+  pluginManager.component.register({
+    component: { render: () => null },
+    config: {},
+    defaultSchema: { label: '动作编辑', type: 'EActionEditor' },
+  } as any);
 });
 
 function mountAttribute(options: MockDesignerContextOptions = {}) {
@@ -102,5 +117,42 @@ describe('属性面板 · 受控模式', () => {
     expect(text).not.toContain('Name');
     // 根节点仍可配置画布宽高
     expect(text).toContain('画布宽度');
+  });
+});
+
+describe('样式 / 事件面板 · 只读', () => {
+  it('只读模式：样式面板不可交互（inert）', () => {
+    const wrapper = mount(StyleView, {
+      global: {
+        provide: {
+          [DESIGNER_CONTEXT_KEY as any]: makeDesignerContext({
+            readonly: true,
+            selectedNode: makeInputNode(),
+          }),
+        },
+        stubs: { EAttributeItem: AttrItemStub },
+      },
+    });
+    const root = wrapper.find('.ep-style-view');
+
+    expect(root.exists()).toBe(true);
+    expect(root.attributes('inert')).toBeDefined();
+  });
+
+  it('只读模式：事件面板不可交互（inert）', () => {
+    const wrapper = mount(EventView, {
+      global: {
+        provide: {
+          [DESIGNER_CONTEXT_KEY as any]: makeDesignerContext({
+            readonly: true,
+            selectedNode: makeInputNode(),
+          }),
+        },
+      },
+    });
+    const root = wrapper.find('.ep-event-view');
+
+    expect(root.exists()).toBe(true);
+    expect(root.attributes('inert')).toBeDefined();
   });
 });

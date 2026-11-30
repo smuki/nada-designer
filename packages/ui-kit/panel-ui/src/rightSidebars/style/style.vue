@@ -14,6 +14,9 @@ const selectedNode = computed(() => {
   return designer.state.selectedNode;
 });
 
+/** 只读模式：样式面板只展示，不允许修改 */
+const isReadonly = computed(() => Boolean(designer.props.readonly));
+
 const defaultStyle = [
   {
     field: 'props.style.width',
@@ -67,7 +70,12 @@ const componentStyles = computed<ComponentSchema[]>(() => {
 });
 </script>
 <template>
-  <div :key="selectedNode?.id" class="ep-style-view">
+  <div
+    :key="selectedNode?.id"
+    class="ep-style-view"
+    :class="{ 'opacity-60': isReadonly }"
+    :inert="isReadonly || undefined"
+  >
     <div v-for="item in componentStyles" :key="item.field">
       <EAttributeItem :schema="item" />
     </div>
