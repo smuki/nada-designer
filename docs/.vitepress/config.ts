@@ -112,6 +112,23 @@ export default defineConfig({
           ],
         },
         {
+          text: '接入说明书',
+          items: [
+            {
+              link: '/guide/embedding/install',
+              text: '安装与初始化',
+            },
+            {
+              link: '/guide/embedding/edesigner',
+              text: '设计表单（EDesigner）',
+            },
+            {
+              link: '/guide/embedding/ebuilder',
+              text: '展示表单（EBuilder）',
+            },
+          ],
+        },
+        {
           text: '事件动作',
           items: [
             {
