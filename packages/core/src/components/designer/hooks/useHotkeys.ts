@@ -9,6 +9,8 @@ interface DesignerHotkeysDeps {
   emit: (event: string, ...args: any[]) => void;
   handleDelete: () => false | undefined;
   pageSchema: PageSchema;
+  /** 只读状态 getter（支持运行时切换） */
+  readonly?: () => boolean;
   revoke: Revoke;
   setSelectedNode: (node: any) => void;
   state: DesignerState;
@@ -16,8 +18,15 @@ interface DesignerHotkeysDeps {
 
 export function useHotkeys(deps: DesignerHotkeysDeps) {
   let target: Document | HTMLElement = document;
-  const { emit, handleDelete, pageSchema, revoke, setSelectedNode, state } =
-    deps;
+  const {
+    emit,
+    handleDelete,
+    pageSchema,
+    readonly,
+    revoke,
+    setSelectedNode,
+    state,
+  } = deps;
 
   // 使用封装的clipboard hook（受控模式整体禁止复制/剪切/粘贴）
   const { copy, cut, duplicate, paste } = useClipboard(
@@ -67,6 +76,22 @@ export function useHotkeys(deps: DesignerHotkeysDeps) {
     }
 
     const key = e.key.toLowerCase();
+
+    // 只读模式：屏蔽所有会改动页面的快捷键（删除/保存/复制/剪切/粘贴/重复/撤销/重做）
+    if (readonly?.()) {
+      if (key === 'delete' || key === 'backspace') {
+        e.preventDefault();
+        return;
+      }
+      if (
+        (e.ctrlKey || e.metaKey) &&
+        ['c', 'd', 's', 'v', 'x', 'y', 'z'].includes(key)
+      ) {
+        e.preventDefault();
+        return;
+      }
+      return;
+    }
 
     if ((key === 'delete' || key === 'backspace') && state.selectedNode) {
       e.preventDefault();

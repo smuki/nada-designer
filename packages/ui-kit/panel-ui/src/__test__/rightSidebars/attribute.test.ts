@@ -64,6 +64,25 @@ describe('属性面板 · 受控模式', () => {
     expect(text).toContain('（text）');
   });
 
+  it('只读模式：属性面板不可交互（inert）', () => {
+    const { wrapper } = mountAttribute({
+      readonly: true,
+      selectedNode: makeInputNode(),
+    });
+    const root = wrapper.find('.ep-attribute-view');
+
+    expect(root.exists()).toBe(true);
+    expect(root.attributes('inert')).toBeDefined();
+  });
+
+  it('非只读模式：属性面板可交互', () => {
+    const { wrapper } = mountAttribute({ selectedNode: makeInputNode() });
+    const root = wrapper.find('.ep-attribute-view');
+
+    expect(root.exists()).toBe(true);
+    expect(root.attributes('inert')).toBeUndefined();
+  });
+
   it('元数据中不存在该字段时给出提示', () => {
     const { wrapper } = mountAttribute({
       selectedNode: { ...makeInputNode(), field: 'u_未知字段' },

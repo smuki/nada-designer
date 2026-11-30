@@ -61,6 +61,8 @@ export interface DesignerProps {
   lockDefaultSchemaEdit?: boolean;
   /** 业务对象模型 id（主键；字符串传递避免大整数精度丢失），受控模式必填 */
   modelId?: string;
+  /** 只读模式：可选中节点查看属性、可缩放与预览，禁止拖拽/插入/删除/修改属性/保存 */
+  readonly?: boolean;
   showHiddenItems?: boolean;
   sourceCodeReadOnly?: boolean;
   tableJson?: TableMeta[];

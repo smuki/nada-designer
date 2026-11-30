@@ -1,3 +1,8 @@
+## 未发布
+
+### ✨ Feat
+
+- EDesigner 新增 `readonly` 只读模式：可选中节点查看属性、缩放与预览；禁止拖拽/插入/删除/修改属性与保存
 ## 1.1.19（2026-11-27）
 
 【注意】本次为 **breaking** 变更：移除自由模式与 `designMode` prop；升级前请确认所有页面均为受控模式（`modelId` + `businessFieldLoader`）。更新版本请同步更新 nada-designer-element-plus、nada-designer-antd、nada-designer-naive-ui、nada-designer-tdesign 依赖。

@@ -165,6 +165,7 @@ export function useDesigner(props, emit) {
    * 复制并立即粘贴节点（复制当前节点）
    */
   function handleDuplicate() {
+    if (props.readonly) return;
     return duplicate(state.selectedNode?.id);
   }
 
@@ -172,6 +173,9 @@ export function useDesigner(props, emit) {
    * 删除元素
    */
   function handleDelete() {
+    // 只读模式不允许删除
+    if (props.readonly) return;
+
     // 如果未选中节点或选中的是根节点则不执行删除
     if (
       !state.selectedNode?.id ||

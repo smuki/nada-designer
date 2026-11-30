@@ -38,6 +38,8 @@ const isRemovableAndDraggable = computed(() => {
   const schemas = designer.state.selectedNode;
   // 没有id不可编辑
   if (!schemas?.id) return false;
+  // 只读模式不允许复制 / 删除 / 拖动
+  if (designerProps.readonly) return false;
   // 判断当前节点类型是否允许拖拽删除
   if (
     designerProps.lockDefaultSchemaEdit &&

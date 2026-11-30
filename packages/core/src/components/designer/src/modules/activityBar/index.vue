@@ -14,6 +14,9 @@ defineOptions({
 });
 const designer = useDesignerContext();
 
+/** 只读模式：隐藏「布局 / 添加字段」插入入口 */
+const isReadonly = computed(() => Boolean(designer.props.readonly));
+
 /** 布局组件入口（受控 / 自由模式通用，合成图标项） */
 const LAYOUT_ENTRY = {
   component: null,
@@ -33,14 +36,16 @@ const activityBars = computed(() => {
       return a.sort! - b.sort!;
     });
 
-  items.push(LAYOUT_ENTRY, {
-    component: null,
-    icon: 'icon--nada--extension-outline',
-    id: 'business_field_view',
-    sort: 100,
-    title: '添加字段',
-    visible: true,
-  } as unknown as ActivitybarModel);
+  if (!isReadonly.value) {
+    items.push(LAYOUT_ENTRY, {
+      component: null,
+      icon: 'icon--nada--extension-outline',
+      id: 'business_field_view',
+      sort: 100,
+      title: '添加字段',
+      visible: true,
+    } as unknown as ActivitybarModel);
+  }
 
   return items.sort((a, b) => {
     return a.sort! - b.sort!;

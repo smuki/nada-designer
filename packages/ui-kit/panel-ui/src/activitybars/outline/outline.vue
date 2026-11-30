@@ -9,6 +9,9 @@ import { findSchemaInfoById } from '@nada-designer/utils';
 const designer = useDesignerContext();
 const pageSchema = designer.pageSchema;
 
+/** 只读模式：隐藏节点操作按钮 */
+const isReadonly = computed(() => Boolean(designer.props.readonly));
+
 // 计算选中节点值
 const selectedKeys = computed(() => {
   const id = designer.state.selectedNode?.id;
@@ -95,6 +98,7 @@ function handleDelete(schema) {
           <!-- 组件操作 start -->
           <div
             v-if="
+              !isReadonly &&
               !pluginManager.component.getLocked(schema.type) &&
               schema.id !== designer.pageSchema.schemas[0].id
             "

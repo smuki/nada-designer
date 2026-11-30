@@ -90,6 +90,7 @@ export interface MockDesignerContextOptions {
   properties?: Property[];
   pageSchema?: any;
   placedFields?: string[];
+  readonly?: boolean;
   selectedNode?: ComponentSchema;
 }
 
@@ -140,7 +141,7 @@ export function makeDesignerContext(
     importSchema: () => Promise.resolve(true),
     pageSchema,
     preview: () => undefined,
-    props: {},
+    props: { readonly: options.readonly ?? false },
     reset: () => undefined,
     revoke: { push: () => undefined },
     save: () => undefined,

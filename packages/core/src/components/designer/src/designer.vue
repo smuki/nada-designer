@@ -41,6 +41,7 @@ const props = withDefaults(defineProps<DesignerProps>(), {
   formMode: false,
   hiddenHeader: false,
   lockDefaultSchemaEdit: false,
+  readonly: false,
   showHiddenItems: true,
   title: 'nadaDesigner默认项目',
 });
@@ -146,6 +147,7 @@ const { setTarget } = useHotkeys({
   emit,
   handleDelete,
   pageSchema,
+  readonly: () => Boolean(props.readonly),
   revoke,
   setSelectedNode,
   state,
@@ -319,6 +321,9 @@ function getData(): PageSchema {
  * 保存数据
  */
 function handleSave() {
+  // 只读模式不允许保存
+  if (props.readonly) return;
+
   // 节点字段不在元数据中仅警告，不阻止保存（规格 §11.3 / D27）
   const knownProperties = businessFields.propertyMap.value;
   const unknownProperties = new Set<string>();

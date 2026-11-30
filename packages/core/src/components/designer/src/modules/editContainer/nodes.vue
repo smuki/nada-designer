@@ -29,6 +29,9 @@ const revoke = designer.revoke;
 const pageSchema = designer.pageSchema;
 const pageManager = usePageManager();
 
+/** 只读模式：禁用画布内拖拽 */
+const isReadonly = computed(() => Boolean(designer.props.readonly));
+
 const modelSchemas = computed({
   get: () => props.schemas,
   set: (val) => emit('update:schemas', val.filter(Boolean)),
@@ -155,6 +158,7 @@ function isBusinessFieldMove(event: any): boolean {
  * @param event Sortable move 事件
  */
 function handleDragMove(event: any): boolean {
+  if (isReadonly.value) return false;
   if (!isBusinessFieldMove(event)) return true;
 
   const draggedId = event?.dragged?.dataset?.nadaId;
@@ -269,6 +273,7 @@ function nextFormName(): string {
  * 拖入也会导致 change 被触发，Add 应该设置 isDrageChange 标识为 false
  */
 function handleDragAdd(event: any) {
+  if (isReadonly.value) return;
   if (!event.clonedData?.__businessProperty && isBusinessFieldMove(event)) {
     handleBusinessFieldMove(event);
     return;
@@ -298,6 +303,7 @@ function handleDragAdd(event: any) {
  * 编辑区域内的拖拽change事件，记录顺序发生变化
  */
 function handleDragChange() {
+  if (isReadonly.value) return;
   isDragChange.value = true;
 }
 
@@ -305,6 +311,10 @@ function handleDragChange() {
  * 编辑区域内的拖拽结束事件，需判断是否 change，有可能拖拽并未修改顺序
  */
 function handleDragEnd() {
+  if (isReadonly.value) {
+    isDragChange.value = false;
+    return;
+  }
   if (isDragChange.value) {
     revoke.push('拖拽组件', true);
   }
@@ -320,6 +330,7 @@ function isInline(schema: ComponentSchema) {
 <template>
   <VueDraggable
     v-model="modelSchemas"
+    :disabled="isReadonly"
     class="ep-draggable-range"
     :animation="200"
     group="edit-draggable"

@@ -49,6 +49,12 @@ function handleSave() {
     <div class="ep-header-item flex flex-1 items-center justify-end">
       <slot name="right-prefix"></slot>
       <slot name="right-action">
+        <div
+          v-if="designerProps.readonly"
+          class="text-12px text-$ep-text-helper mr-2"
+        >
+          只读
+        </div>
         <div>
           <Button size="small" @click="handlePreview">
             <span class="flex! h-full items-center">
@@ -57,7 +63,7 @@ function handleSave() {
             </span>
           </Button>
         </div>
-        <div class="ml-2">
+        <div v-if="!designerProps.readonly" class="ml-2">
           <Button size="small" @click="handleSave">
             <span class="flex! h-full items-center">
               <NadaIcon

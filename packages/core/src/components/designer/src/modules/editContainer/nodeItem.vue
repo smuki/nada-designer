@@ -29,6 +29,8 @@ const isLeafNode = computed(() => !props.schema.children);
 
 function isDraggable() {
   const schema = props.schema;
+  // 只读模式不允许拖拽
+  if (designerProps.readonly) return 'node-drag-disabled';
   // 判断当前节点类型是否允许拖拽
   if (
     !props.draggable ||

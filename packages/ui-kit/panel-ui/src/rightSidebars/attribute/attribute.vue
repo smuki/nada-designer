@@ -23,6 +23,9 @@ const selectedNode = computed(() => {
   return designer.state.selectedNode;
 });
 
+/** 只读模式：属性面板只展示，不允许修改 */
+const isReadonly = computed(() => Boolean(designer.props.readonly));
+
 const businessFields = designer.businessFields;
 
 /** 受控模式下只读展示的业务字段信息（含元数据是否存在） */
@@ -71,7 +74,12 @@ const componentAttributes = computed(() => {
 });
 </script>
 <template>
-  <div :key="selectedNode?.id" class="ep-attribute-view">
+  <div
+    :key="selectedNode?.id"
+    class="ep-attribute-view"
+    :class="{ 'opacity-60': isReadonly }"
+    :inert="isReadonly || undefined"
+  >
     <!-- 组件id展示 start -->
     <div
       class="ep-attr-item mb-2 mt-2 flex h-8 cursor-pointer items-center px-4"

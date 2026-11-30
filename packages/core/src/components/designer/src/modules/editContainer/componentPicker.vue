@@ -252,6 +252,7 @@ function getInsertTarget() {
 
 /** 批量插入已选条目 */
 function handleConfirm() {
+  if (designer.props.readonly) return;
   if (orderedSelectedKeys.value.length === 0) return;
 
   let targetId = designer.state.selectedNode?.id ?? pageSchema.schemas[0]?.id;
