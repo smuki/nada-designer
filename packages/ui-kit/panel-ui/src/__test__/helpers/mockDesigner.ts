@@ -122,6 +122,7 @@ export function makeDesignerContext(
     properties: ref(properties.filter((item) => item.active !== false)),
     getPlacedFields: () => placedFields,
     isFieldPlaced: (field: string) => placedFields.includes(field),
+    insertProperty: vi.fn(() => ({ message: undefined, node: null, ok: true })),
     isLoading: ref(false),
     isReady: ref(true),
     issues: ref([]),

@@ -64,6 +64,17 @@ describe('组件面板（受控单轨）', () => {
     });
   });
 
+  it('只读模式：点击业务字段不会插入', async () => {
+    const { context, wrapper } = mountPanel({ readonly: true });
+
+    const items = wrapper.findAll('.ep-component-item');
+    const target = items.find((item) => item.text().includes('销售单号'));
+    expect(target).toBeTruthy();
+
+    await target!.trigger('click');
+    expect(context.businessFields.insertProperty).not.toHaveBeenCalled();
+  });
+
   it('已放置字段置灰且点击给出提示', async () => {
     const { message, wrapper } = mountPanel({
       placedFields: ['u_销售单号'],

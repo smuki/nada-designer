@@ -253,4 +253,20 @@ describe('useBusinessFields 函数测试', () => {
     expect(second.message).toContain('已存在');
     expect(pageSchema.schemas[0].children).toHaveLength(2);
   });
+
+  it('insertProperty：只读模式直接拒绝', () => {
+    const pageSchema: any = makePageSchema();
+    const bf = useBusinessFields(pageSchema, {
+      getComponentConfig,
+      readonly: () => true,
+    });
+
+    const result = bf.insertProperty(
+      { field: 'u_销售单号', label: '销售单号', type: 'text' },
+      { targetId: 'root' },
+    );
+    expect(result.ok).toBe(false);
+    expect(result.message).toContain('只读');
+    expect(pageSchema.schemas[0].children).toHaveLength(1);
+  });
 });

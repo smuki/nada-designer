@@ -101,6 +101,7 @@ const businessFields = useBusinessFields(pageSchema, {
     }
     return loader(modelId);
   },
+  readonly: () => Boolean(props.readonly),
 });
 const {
   error: metaError,

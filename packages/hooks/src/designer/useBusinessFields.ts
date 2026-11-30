@@ -46,6 +46,8 @@ export interface UseBusinessFieldsOptions {
   getComponentConfig?: (type: string) => ComponentConfigLike | undefined;
   /** 业务字段元数据加载器（可直接返回静态数组，便于测试/离线） */
   loader?: (modelId: string) => Promise<Property[]> | Property[];
+  /** 只读模式判断（返回 true 时禁止插入字段） */
+  readonly?: () => boolean;
 }
 
 /** 支持的数据类型（规格 §6.3.1） */
@@ -367,6 +369,10 @@ export function useBusinessFields(
     meta: Property,
     insertOptions: InsertFieldOptions = {},
   ): { message?: string; node?: ComponentSchema; ok: boolean } {
+    if (options.readonly?.()) {
+      return { message: '只读模式不可插入字段', ok: false };
+    }
+
     const targetId = insertOptions.targetId ?? pageSchema.schemas[0]?.id;
     if (!targetId) {
       return { message: '页面为空，无法插入字段', ok: false };

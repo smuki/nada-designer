@@ -70,6 +70,11 @@ const showInspector = ref(true);
 /** 组件选择弹出框：field 业务字段 / input 输入类 / layout 布局类 */
 const pickerMode = ref<'field' | 'layout' | null>(null);
 
+// 只读时关闭组件选择弹出框（防止先打开后切只读）
+watch(isReadonly, (value) => {
+  if (value) pickerMode.value = null;
+});
+
 // 选中动作后展示属性面板；同时关闭组件弹出框
 watch(
   () => designer.selectionVersion.value,

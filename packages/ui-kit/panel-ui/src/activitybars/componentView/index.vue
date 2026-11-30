@@ -25,6 +25,9 @@ const activeKeys = useStorage('ep-component-view-keys', []);
 
 const businessFields = designer.businessFields;
 
+/** 只读模式：面板不可插入字段/版式 */
+const isReadonly = computed(() => Boolean(designer.props.readonly));
+
 /** 业务字段平铺 + 搜索（受控模式唯一字段来源） */
 const businessFieldList = computed(() => {
   const properties = businessFields.properties.value;
@@ -115,6 +118,8 @@ function getFieldIcon(type: Property['type']): string {
  * @param meta 业务字段元数据
  */
 function handleFieldClick(meta: Property) {
+  if (isReadonly.value) return false;
+
   if (isFieldPlaced(meta.field)) {
     pluginManager.global.$message.info(`字段「${meta.label}」已放置`);
     return false;
@@ -137,6 +142,8 @@ function handleFieldClick(meta: Property) {
  * 点击添加版式组件（走注册表 defaultSchema）
  */
 function handleClick(schema: ComponentSchema) {
+  if (isReadonly.value) return false;
+
   const data = findSchemaInfoById(
     pageSchema.schemas,
     designer.state.selectedNode?.id ?? 'root',
