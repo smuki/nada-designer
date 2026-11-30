@@ -1,8 +1,19 @@
-## 未发布
+## 1.1.20（2026-11-30）
 
 ### ✨ Feat
 
-- EDesigner 新增 `readonly` 只读模式：可选中节点查看属性、缩放与预览；禁止拖拽/插入/删除/修改属性（属性/样式/事件面板）与保存
+- EDesigner 新增 `readonly` 只读模式：可选中节点查看属性、缩放与预览；禁止拖拽 / 插入 / 删除 / 修改属性（属性 / 样式 / 事件面板）与保存
+- 新增设计器只读模式示例（examples：设计器 → 只读模式，可切换只读 / 可编辑对比）
+
+### 🐛 Bug Fixes
+
+- 修复只读模式下「样式」「事件」页签仍可编辑的问题（属性 / 样式 / 事件面板统一只读）
+
+### 📖 Docs
+
+- 新增《安装与初始化》《设计表单（EDesigner）接入》《展示表单（EBuilder）接入》三份接入说明书
+
+
 ## 1.1.19（2026-11-27）
 
 【注意】本次为 **breaking** 变更：移除自由模式与 `designMode` prop；升级前请确认所有页面均为受控模式（`modelId` + `businessFieldLoader`）。更新版本请同步更新 nada-designer-element-plus、nada-designer-antd、nada-designer-naive-ui、nada-designer-tdesign 依赖。
