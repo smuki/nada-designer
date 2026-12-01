@@ -1,0 +1,334 @@
+[
+  {
+    "page": "designer",
+    "screenshot": "D:\\Storage\\git\\archive\\nada-designer\\specs\\font-regression\\shots\\antd-designer.png",
+    "ui": "antd",
+    "body": {
+      "fontFamily": "sans-serif",
+      "fontSize": "16px",
+      "lineHeight": "18.4px",
+      "fontWeight": "400"
+    },
+    "control": {
+      "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+      "fontSize": "14px",
+      "lineHeight": "22px",
+      "fontWeight": "400",
+      "height": "32px",
+      "tag": "INPUT"
+    },
+    "label": {},
+    "labelFound": true,
+    "labelStyle": {
+      "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+      "fontSize": "14px",
+      "lineHeight": "22px",
+      "fontWeight": "400",
+      "height": "32px",
+      "paddingRight": "12px"
+    },
+    "panel": {
+      "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"PingFang SC\", \"Microsoft YaHei\", Arial, sans-serif",
+      "fontSize": "14px",
+      "lineHeight": "22px",
+      "fontWeight": "400"
+    },
+    "root": {
+      "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"PingFang SC\", \"Microsoft YaHei\", Arial, sans-serif",
+      "fontSize": "14px",
+      "lineHeight": "22px",
+      "fontWeight": "400"
+    },
+    "rootFound": true,
+    "url": "http://127.0.0.1:9980/ant-designe-vue/designer/readonly",
+    "hasRoot": true
+  },
+  {
+    "page": "builder",
+    "screenshot": "D:\\Storage\\git\\archive\\nada-designer\\specs\\font-regression\\shots\\antd-builder.png",
+    "ui": "antd",
+    "body": {
+      "fontFamily": "sans-serif",
+      "fontSize": "16px",
+      "lineHeight": "18.4px",
+      "fontWeight": "400"
+    },
+    "control": {
+      "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+      "fontSize": "14px",
+      "lineHeight": "22px",
+      "fontWeight": "400",
+      "height": "22px",
+      "tag": "INPUT"
+    },
+    "label": {},
+    "labelFound": true,
+    "labelStyle": {
+      "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+      "fontSize": "14px",
+      "lineHeight": "22px",
+      "fontWeight": "400",
+      "height": "32px",
+      "paddingRight": "12px"
+    },
+    "panel": null,
+    "root": {
+      "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"PingFang SC\", \"Microsoft YaHei\", Arial, sans-serif",
+      "fontSize": "14px",
+      "lineHeight": "22px",
+      "fontWeight": "400"
+    },
+    "rootFound": true,
+    "url": "http://127.0.0.1:9980/ant-designe-vue/builder/basic",
+    "hasRoot": true
+  },
+  {
+    "page": "designer",
+    "screenshot": "D:\\Storage\\git\\archive\\nada-designer\\specs\\font-regression\\shots\\element-plus-designer.png",
+    "ui": "element-plus",
+    "body": {
+      "fontFamily": "sans-serif",
+      "fontSize": "16px",
+      "lineHeight": "18.4px",
+      "fontWeight": "400"
+    },
+    "control": {
+      "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"PingFang SC\", \"Microsoft YaHei\", Arial, sans-serif",
+      "fontSize": "14px",
+      "lineHeight": "14px",
+      "fontWeight": "400",
+      "height": "30px",
+      "tag": "INPUT"
+    },
+    "label": {},
+    "labelFound": true,
+    "labelStyle": {
+      "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"PingFang SC\", \"Microsoft YaHei\", Arial, sans-serif",
+      "fontSize": "14px",
+      "lineHeight": "22px",
+      "fontWeight": "400",
+      "height": "22px",
+      "paddingRight": "12px"
+    },
+    "panel": {
+      "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"PingFang SC\", \"Microsoft YaHei\", Arial, sans-serif",
+      "fontSize": "14px",
+      "lineHeight": "22px",
+      "fontWeight": "400"
+    },
+    "root": {
+      "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"PingFang SC\", \"Microsoft YaHei\", Arial, sans-serif",
+      "fontSize": "14px",
+      "lineHeight": "22px",
+      "fontWeight": "400"
+    },
+    "rootFound": true,
+    "url": "http://127.0.0.1:9980/element-plus/designer/readonly",
+    "hasRoot": true
+  },
+  {
+    "page": "builder",
+    "screenshot": "D:\\Storage\\git\\archive\\nada-designer\\specs\\font-regression\\shots\\element-plus-builder.png",
+    "ui": "element-plus",
+    "body": {
+      "fontFamily": "sans-serif",
+      "fontSize": "16px",
+      "lineHeight": "18.4px",
+      "fontWeight": "400"
+    },
+    "control": {
+      "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"PingFang SC\", \"Microsoft YaHei\", Arial, sans-serif",
+      "fontSize": "14px",
+      "lineHeight": "30px",
+      "fontWeight": "400",
+      "height": "30px",
+      "tag": "INPUT"
+    },
+    "label": {},
+    "labelFound": true,
+    "labelStyle": {
+      "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"PingFang SC\", \"Microsoft YaHei\", Arial, sans-serif",
+      "fontSize": "14px",
+      "lineHeight": "22px",
+      "fontWeight": "400",
+      "height": "22px",
+      "paddingRight": "12px"
+    },
+    "panel": null,
+    "root": {
+      "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"PingFang SC\", \"Microsoft YaHei\", Arial, sans-serif",
+      "fontSize": "14px",
+      "lineHeight": "22px",
+      "fontWeight": "400"
+    },
+    "rootFound": true,
+    "url": "http://127.0.0.1:9980/element-plus/builder/basic",
+    "hasRoot": true
+  },
+  {
+    "page": "designer",
+    "screenshot": "D:\\Storage\\git\\archive\\nada-designer\\specs\\font-regression\\shots\\naive-ui-designer.png",
+    "ui": "naive-ui",
+    "body": {
+      "fontFamily": "v-sans, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+      "fontSize": "14px",
+      "lineHeight": "22.4px",
+      "fontWeight": "400"
+    },
+    "control": {
+      "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"PingFang SC\", \"Microsoft YaHei\", Arial, sans-serif",
+      "fontSize": "14px",
+      "lineHeight": "34px",
+      "fontWeight": "400",
+      "height": "34px",
+      "tag": "INPUT"
+    },
+    "label": {},
+    "labelFound": true,
+    "labelStyle": {
+      "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"PingFang SC\", \"Microsoft YaHei\", Arial, sans-serif",
+      "fontSize": "14px",
+      "lineHeight": "22px",
+      "fontWeight": "400",
+      "height": "22px",
+      "paddingRight": "12px"
+    },
+    "panel": {
+      "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"PingFang SC\", \"Microsoft YaHei\", Arial, sans-serif",
+      "fontSize": "14px",
+      "lineHeight": "22px",
+      "fontWeight": "400"
+    },
+    "root": {
+      "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"PingFang SC\", \"Microsoft YaHei\", Arial, sans-serif",
+      "fontSize": "14px",
+      "lineHeight": "22px",
+      "fontWeight": "400"
+    },
+    "rootFound": true,
+    "url": "http://127.0.0.1:9980/naive-ui/designer/readonly",
+    "hasRoot": true
+  },
+  {
+    "page": "builder",
+    "screenshot": "D:\\Storage\\git\\archive\\nada-designer\\specs\\font-regression\\shots\\naive-ui-builder.png",
+    "ui": "naive-ui",
+    "body": {
+      "fontFamily": "v-sans, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+      "fontSize": "14px",
+      "lineHeight": "22.4px",
+      "fontWeight": "400"
+    },
+    "control": {
+      "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"PingFang SC\", \"Microsoft YaHei\", Arial, sans-serif",
+      "fontSize": "14px",
+      "lineHeight": "34px",
+      "fontWeight": "400",
+      "height": "34px",
+      "tag": "INPUT"
+    },
+    "label": {},
+    "labelFound": true,
+    "labelStyle": {
+      "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"PingFang SC\", \"Microsoft YaHei\", Arial, sans-serif",
+      "fontSize": "14px",
+      "lineHeight": "22px",
+      "fontWeight": "400",
+      "height": "22px",
+      "paddingRight": "12px"
+    },
+    "panel": null,
+    "root": {
+      "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"PingFang SC\", \"Microsoft YaHei\", Arial, sans-serif",
+      "fontSize": "14px",
+      "lineHeight": "22px",
+      "fontWeight": "400"
+    },
+    "rootFound": true,
+    "url": "http://127.0.0.1:9980/naive-ui/builder/basic",
+    "hasRoot": true
+  },
+  {
+    "page": "designer",
+    "screenshot": "D:\\Storage\\git\\archive\\nada-designer\\specs\\font-regression\\shots\\tdesign-designer.png",
+    "ui": "tdesign",
+    "body": {
+      "fontFamily": "sans-serif",
+      "fontSize": "16px",
+      "lineHeight": "18.4px",
+      "fontWeight": "400"
+    },
+    "control": {
+      "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"PingFang SC\", \"Microsoft YaHei\", Arial, sans-serif",
+      "fontSize": "14px",
+      "lineHeight": "22px",
+      "fontWeight": "400",
+      "height": "22px",
+      "tag": "INPUT"
+    },
+    "label": {},
+    "labelFound": true,
+    "labelStyle": {
+      "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"PingFang SC\", \"Microsoft YaHei\", Arial, sans-serif",
+      "fontSize": "14px",
+      "lineHeight": "22px",
+      "fontWeight": "400",
+      "height": "22px",
+      "paddingRight": "12px"
+    },
+    "panel": {
+      "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"PingFang SC\", \"Microsoft YaHei\", Arial, sans-serif",
+      "fontSize": "14px",
+      "lineHeight": "22px",
+      "fontWeight": "400"
+    },
+    "root": {
+      "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"PingFang SC\", \"Microsoft YaHei\", Arial, sans-serif",
+      "fontSize": "14px",
+      "lineHeight": "22px",
+      "fontWeight": "400"
+    },
+    "rootFound": true,
+    "url": "http://127.0.0.1:9980/tdesign/designer/readonly",
+    "hasRoot": true
+  },
+  {
+    "page": "builder",
+    "screenshot": "D:\\Storage\\git\\archive\\nada-designer\\specs\\font-regression\\shots\\tdesign-builder.png",
+    "ui": "tdesign",
+    "body": {
+      "fontFamily": "sans-serif",
+      "fontSize": "16px",
+      "lineHeight": "18.4px",
+      "fontWeight": "400"
+    },
+    "control": {
+      "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"PingFang SC\", \"Microsoft YaHei\", Arial, sans-serif",
+      "fontSize": "14px",
+      "lineHeight": "22px",
+      "fontWeight": "400",
+      "height": "22px",
+      "tag": "INPUT"
+    },
+    "label": {},
+    "labelFound": true,
+    "labelStyle": {
+      "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"PingFang SC\", \"Microsoft YaHei\", Arial, sans-serif",
+      "fontSize": "14px",
+      "lineHeight": "22px",
+      "fontWeight": "400",
+      "height": "22px",
+      "paddingRight": "12px"
+    },
+    "panel": null,
+    "root": {
+      "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"PingFang SC\", \"Microsoft YaHei\", Arial, sans-serif",
+      "fontSize": "14px",
+      "lineHeight": "22px",
+      "fontWeight": "400"
+    },
+    "rootFound": true,
+    "url": "http://127.0.0.1:9980/tdesign/builder/basic",
+    "hasRoot": true
+  }
+]

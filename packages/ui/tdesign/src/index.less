@@ -1,9 +1,19 @@
 // 画布 / 展示态统一字体：覆盖 tdesign 字体变量（跟随设计器主题变量）
 .ep-designer-main,
 .ep-builder-main {
+  // .t-form 使用 font: var(--td-font-body-medium) 简写，必须覆盖简写 token 才能换字体
+  --td-font-body-medium: var(--ep-text-md) / var(--ep-line-height)
+    var(--ep-font-family);
+  --td-font-body-small: var(--ep-text-sm) / var(--ep-line-height)
+    var(--ep-font-family);
   --td-font-family: var(--ep-font-family);
   --td-font-size-body-medium: var(--ep-text-md);
   --td-line-height-body-medium: var(--ep-line-height);
+
+  // 标签行高跟随统一行高（tdesign 默认使用 --td-comp-margin-xxxl = 32px）
+  .t-form__label {
+    line-height: var(--ep-line-height);
+  }
 }
 
 .ep-designer-main {

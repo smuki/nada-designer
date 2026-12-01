@@ -1,6 +1,6 @@
 # 字体一致性审计（设计器 / 画布 / Builder）
 
-> 状态：**P0 / P1 / P2（弹层 & Monaco 字体）已实施**；四库截图回归待补
+> 状态：**P0 / P1 / P2 已实施；四套库 × 设计态/展示态截图回归已完成**
 > 基线版本：`1.1.22` 之后（工作区含「文字字号变量化」未提交改动）
 > 范围：设计器 UI、画布内表单控件（antd / element-plus / naive-ui / tdesign）、EBuilder、预览弹窗、Monaco、图标
 
@@ -125,4 +125,4 @@
 - **P0 已实施**：新增 `--ep-font-family` / `--ep-line-height(-lg)` / `--ep-icon-sm/md/lg`；设计器与 Builder 根节点统一字体族与行高；图标硬编码（12/16/20px、UnoCSS 任意值）全部改为 `--ep-icon-*`。
 - **P1 已实施**：element-plus / tdesign 适配包内置容器级字体变量覆盖；antd / naive-ui 导出 `createDesignerFontTheme()`（读取 `--ep-*`，支持覆盖）。
 - **P2 已实施**：Teleport 弹层（Modal / Tooltip）字体继承、Monaco 等宽字体 token。
-- 待补：四套库 × 设计态/展示态的截图回归。
+- **截图回归已完成**：四套库 × 设计态/展示态的字体族、字号、行高、标签右间距已一致（详见 specs/font-regression/README.md）；仅剩 antd 标签高度 32px、各库控件尺寸/冒号等非字体差异。

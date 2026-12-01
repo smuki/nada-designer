@@ -5,6 +5,12 @@
   --el-font-size-base: var(--ep-text-md);
   --el-font-line-height-primary: var(--ep-line-height);
   --el-form-label-font-size: var(--ep-text-md);
+
+  // 标签行高/高度跟随统一行高（element-plus 默认固定 32px）
+  .el-form-item__label {
+    height: var(--ep-line-height);
+    line-height: var(--ep-line-height);
+  }
 }
 
 .ep-designer-main {
