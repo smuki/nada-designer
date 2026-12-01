@@ -5,7 +5,7 @@ import type { FormInst } from 'naive-ui';
 import { computed, onMounted, ref } from 'vue';
 
 import { provideBuilderDisabled, useForm } from '@nada-designer/hooks';
-import { findSchemas } from '@nada-designer/utils';
+import { findSchemas, normalizeFormLayoutProps } from '@nada-designer/utils';
 import { NForm } from 'naive-ui/lib/form';
 
 interface FormInstance extends InstanceType<typeof NForm> {
@@ -107,7 +107,11 @@ onMounted(async (): Promise<void> => {
 });
 
 const formProps = computed(() => {
-  const recordProps = props.componentSchema!.props;
+  // 跨库归一化：labelPlacement / label-position → naive-ui 的 labelPlacement
+  const recordProps = normalizeFormLayoutProps(
+    props.componentSchema!.props ?? {},
+    'naive-ui',
+  );
   return recordProps;
 });
 

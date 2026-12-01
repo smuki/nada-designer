@@ -5,7 +5,11 @@ import type { ComponentSchema } from '@nada-designer/types';
 import { createPageManager } from '@nada-designer/manager';
 import { PAGE_MANAGER_KEY } from '@nada-designer/hooks';
 import { mount } from '@vue/test-utils';
-import { Input as TInput, FormItem as TFormItem } from 'tdesign-vue-next';
+import {
+  Form as TForm,
+  Input as TInput,
+  FormItem as TFormItem,
+} from 'tdesign-vue-next';
 import { describe, expect, it } from 'vitest';
 import { h, nextTick } from 'vue';
 
@@ -168,5 +172,48 @@ describe('form 契约', () => {
     expect((wrapper.vm as any).getData().email).toBe('a@b.com');
 
     expect(typeof (wrapper.vm as any).resetData).toBe('function');
+  });
+});
+
+describe('form 跨库布局 props 归一化', () => {
+  it('labelPlacement=top 时 tdesign 渲染 labelAlign=top（标签在上）', () => {
+    const pageManager = createPageManager();
+    const wrapper = mount(Form, {
+      global: {
+        provide: { [PAGE_MANAGER_KEY as any]: pageManager },
+      },
+      props: {
+        componentSchema: {
+          label: '表单',
+          props: {
+            labelAlign: 'left',
+            labelPlacement: 'top',
+            labelWidth: 120,
+            name: 'default',
+          },
+          type: 'form',
+        } as ComponentSchema,
+      },
+    });
+
+    expect(wrapper.findComponent(TForm).props('labelAlign')).toBe('top');
+  });
+
+  it('没有跨库字段时保持原 labelAlign', () => {
+    const pageManager = createPageManager();
+    const wrapper = mount(Form, {
+      global: {
+        provide: { [PAGE_MANAGER_KEY as any]: pageManager },
+      },
+      props: {
+        componentSchema: {
+          label: '表单',
+          props: { labelAlign: 'left', name: 'default' },
+          type: 'form',
+        } as ComponentSchema,
+      },
+    });
+
+    expect(wrapper.findComponent(TForm).props('labelAlign')).toBe('left');
   });
 });

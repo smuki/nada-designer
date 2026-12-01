@@ -126,3 +126,4 @@
 - **P1 已实施**：element-plus / tdesign 适配包内置容器级字体变量覆盖；antd / naive-ui 导出 `createDesignerFontTheme()`（读取 `--ep-*`，支持覆盖）。
 - **P2 已实施**：Teleport 弹层（Modal / Tooltip）字体继承、Monaco 等宽字体 token。
 - **截图回归已完成**：四套库 × 设计态/展示态的字体族、字号、行高、标签右间距已一致（详见 specs/font-regression/README.md）；仅剩 antd 标签高度 32px、各库控件尺寸/冒号等非字体差异。
+- 跨库表单布局 props 已归一化（`labelPlacement` / `label-position` 优先）：修复 tdesign 只读 `labelAlign: 'left'` 导致标签位置与其它库不一致。

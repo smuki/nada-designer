@@ -6,6 +6,7 @@ import type { VNode } from 'vue';
 import { computed, ref } from 'vue';
 
 import { provideBuilderDisabled, useForm } from '@nada-designer/hooks';
+import { normalizeFormLayoutProps } from '@nada-designer/utils';
 import { Form } from 'ant-design-vue';
 
 interface FormInstance extends InstanceType<typeof Form> {
@@ -103,7 +104,11 @@ const mountedForm = (vNode: VNode) => {
 };
 
 const formProps = computed(() => {
-  const recordProps = props.componentSchema!.props;
+  // 跨库归一化：labelPlacement / label-position → antd 的 layout + labelAlign
+  const recordProps = normalizeFormLayoutProps(
+    props.componentSchema!.props ?? {},
+    'antd',
+  );
   let labelCol = recordProps.labelCol;
   let wrapperCol = recordProps.wrapperCol;
   if (recordProps.layout === 'vertical') {

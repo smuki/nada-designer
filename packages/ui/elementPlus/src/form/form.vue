@@ -4,6 +4,7 @@ import type { ComponentSchema, FormDataModel } from '@nada-designer/types';
 import { computed, onMounted, ref } from 'vue';
 
 import { provideBuilderDisabled, useForm } from '@nada-designer/hooks';
+import { normalizeFormLayoutProps } from '@nada-designer/utils';
 import { ElForm } from 'element-plus';
 
 interface FormInstance extends InstanceType<typeof ElForm> {
@@ -84,7 +85,11 @@ onMounted(async () => {
 });
 
 const formProps = computed(() => {
-  const recordProps = props.componentSchema!.props;
+  // 跨库归一化：labelPlacement / label-position → element-plus 的 label-position
+  const recordProps = normalizeFormLayoutProps(
+    props.componentSchema!.props ?? {},
+    'element-plus',
+  );
   let labelCol = recordProps.labelCol;
   let wrapperCol = recordProps.wrapperCol;
   if (recordProps.labelLayout === 'fixed') {

@@ -189,6 +189,22 @@ function handleReady(pageManager: unknown) {
 
 > 因此后端元数据里 `list` 类型字段当前不会出现在设计器面板中；如需附件上传等能力，请等版本支持或自行扩展组件注册。
 
+### 5.4 跨库表单布局字段
+
+页面 JSON 中可能同时存在多个 UI 库的布局字段（历史数据/跨库迁移）：
+
+- `labelPlacement`（naive-ui）、`label-position`（element-plus）、`labelAlign`（antd / tdesign）、`layout`
+
+适配包会统一归一化：**以 `labelPlacement` / `label-position` 作为跨库标签位置（优先）**，再转换成目标库字段：
+
+| 目标库 | 转换结果 |
+| --- | --- |
+| ant-design-vue | `labelPlacement: top` → `layout: vertical`；`left/right` → `layout: horizontal` + `labelAlign` |
+| element-plus | → `label-position` |
+| naive-ui | → `labelPlacement` |
+| tdesign | → `labelAlign`（`top` 才是标签在上） |
+
+因此同一份 JSON 在四套库下标签位置一致（`top` 都在上方）。
 ## 6. Props
 
 | 参数 | 说明 | 类型 | 默认值 |

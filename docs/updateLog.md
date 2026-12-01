@@ -6,6 +6,9 @@
 - 设计器字体统一：新增 `--ep-font-family` / `--ep-line-height` / `--ep-icon-sm/md/lg` 变量，设计器与 Builder 根节点统一字体族与行高；剩余硬编码文字字号与图标字号收敛到变量（`--ep-text-*` / `--ep-icon-*`），调用端覆盖变量即可统一设计器字体
 - Teleport 弹层（各 UI 库 Modal / Tooltip）统一字体族与行高；Monaco 源码 / 脚本编辑器跟随 `--ep-font-family-mono` / `--ep-editor-font-size`
 
+### 🐛 Bug Fixes
+
+- 修复同一份页面 JSON 在 tdesign 下标签位置与其它库不一致（tdesign 只读 `labelAlign: 'left'`）：新增 `normalizeFormLayoutProps` 跨库归一化，`labelPlacement` / `label-position` 优先，四套库标签位置一致
 ### 📖 Docs
 
 - 「自定义主题」与「EDesigner 接入说明书」补充字体 / 字号统一说明
@@ -29,6 +32,9 @@
 
 - Teleport 弹层（各 UI 库 Modal / Tooltip）统一字体族与行高；Monaco 源码 / 脚本编辑器跟随 `--ep-font-family-mono` / `--ep-editor-font-size`
 
+### 🐛 Bug Fixes
+
+- 修复同一份页面 JSON 在 tdesign 下标签位置与其它库不一致（tdesign 只读 `labelAlign: 'left'`）：新增 `normalizeFormLayoutProps` 跨库归一化，`labelPlacement` / `label-position` 优先，四套库标签位置一致
 ### 📖 Docs
 
 - 新增《安装与初始化》《设计表单（EDesigner）接入》《展示表单（EBuilder）接入》三份接入说明书
@@ -68,6 +74,9 @@
 
 - Teleport 弹层（各 UI 库 Modal / Tooltip）统一字体族与行高；Monaco 源码 / 脚本编辑器跟随 `--ep-font-family-mono` / `--ep-editor-font-size`
 
+### 🐛 Bug Fixes
+
+- 修复同一份页面 JSON 在 tdesign 下标签位置与其它库不一致（tdesign 只读 `labelAlign: 'left'`）：新增 `normalizeFormLayoutProps` 跨库归一化，`labelPlacement` / `label-position` 优先，四套库标签位置一致
 ### 📖 Docs
 
 - 设计器示例全部改为受控模式；文档移除 `designMode` 与自由模式说明；新增 `specs/controlled-only.md`

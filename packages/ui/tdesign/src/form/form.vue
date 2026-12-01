@@ -6,6 +6,7 @@ import type { VNode } from 'vue';
 import { computed, ref } from 'vue';
 
 import { provideBuilderDisabled, useForm } from '@nada-designer/hooks';
+import { normalizeFormLayoutProps } from '@nada-designer/utils';
 import { Form as TForm } from 'tdesign-vue-next';
 
 import { sanitizeAttrs } from '../utils/attrs';
@@ -105,10 +106,11 @@ const mountedForm = (vNode: VNode) => {
 };
 
 const formProps = computed<Record<string, any>>(() => {
-  const recordProps = (props.componentSchema?.props ?? {}) as Record<
-    string,
-    unknown
-  >;
+  // 跨库归一化：labelPlacement / label-position → tdesign 的 labelAlign（top 才是标签在上）
+  const recordProps = normalizeFormLayoutProps(
+    (props.componentSchema?.props ?? {}) as Record<string, unknown>,
+    'tdesign',
+  );
   return {
     // 兼容其它 UI 库的 schema：过滤 TDesign 不接受的旧枚举值（如 layout: 'horizontal'）
     ...sanitizeAttrs(TForm, recordProps),
