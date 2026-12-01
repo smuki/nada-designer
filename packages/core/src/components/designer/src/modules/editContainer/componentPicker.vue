@@ -4,7 +4,7 @@ import type { ComponentSchema, Property } from '@nada-designer/types';
 import { computed, ref, watch, watchEffect } from 'vue';
 import { VueDraggable } from 'vue-draggable-plus';
 
-import { NadaIcon } from '@nada-designer/base-ui';
+import { EpTooltip, NadaIcon } from '@nada-designer/base-ui';
 import { useDesignerContext } from '@nada-designer/hooks';
 import { pluginManager } from '@nada-designer/manager';
 import {
@@ -399,16 +399,23 @@ watch(
     </div>
     <div class="ep-component-picker-footer">
       <span class="ep-component-picker-tip">
-        可直接拖到画布，或勾选多个后插入
+        <EpTooltip
+          content="可直接拖到画布，或勾选多个后批量插入"
+          placement="top"
+        >
+          <NadaIcon
+            class="ep-component-picker-help"
+            name="icon--nada--help-outline-rounded"
+          />
+        </EpTooltip>
       </span>
       <span
         class="ep-component-picker-confirm"
         :class="{ disabled: orderedSelectedKeys.length === 0 }"
         @click="handleConfirm"
       >
-        插入 {{ orderedSelectedKeys.length }} 个{{
-          isFieldMode ? '字段' : '组件'
-        }}
+        已选 {{ orderedSelectedKeys.length }}
+        {{ isFieldMode ? '字段' : '组件' }}
       </span>
     </div>
   </div>
@@ -440,7 +447,7 @@ watch(
 }
 
 .ep-component-picker-title {
-  font-size: 15px;
+  font-size: var(--ep-text-lg);
   font-weight: 500;
   color: var(--ep-text-main);
 }
@@ -505,7 +512,7 @@ watch(
   .iconfont {
     margin-right: 2px;
     color: var(--ep-text-secondary);
-    font-size: 16px;
+    font-size: var(--ep-icon-md);
   }
 
   &:hover {
@@ -566,6 +573,7 @@ watch(
 
 .ep-component-picker-footer {
   display: flex;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
@@ -574,14 +582,29 @@ watch(
 }
 
 .ep-component-picker-tip {
-  color: var(--ep-text-helper);
-  font-size: 12px;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+
+  // 帮助图标：与画布/面板中的大图标统一尺寸（--ep-icon-lg）
+  .ep-component-picker-help {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ep-text-secondary);
+    font-size: var(--ep-icon-lg);
+    line-height: 1;
+    cursor: help;
+  }
 }
 
 .ep-component-picker-confirm {
+  flex-shrink: 0;
   padding: 6px 14px;
   color: #fff;
-  font-size: 13px;
+  font-size: var(--ep-text-md);
+  white-space: nowrap;
   cursor: pointer;
   background: var(--ep-primary);
   border-radius: var(--ep-radius);
