@@ -283,7 +283,7 @@ function handleSetCanvas(type: string) {
         <EpTooltip :content="action.title">
           <div
             v-if="isShow(action.show)"
-            class="ep-action-item h-90% px-10px flex cursor-pointer items-center text-[20px]"
+            class="ep-action-item h-90% px-10px flex cursor-pointer items-center text-[length:var(--ep-icon-lg)]"
             :class="{ disabled: action.disabled }"
             @click="action.on"
           >
@@ -322,7 +322,7 @@ function handleSetCanvas(type: string) {
         <template v-for="item in deviceOptions" :key="item.key">
           <div
             :title="item.title"
-            class="ep-device-item rounded-$ep-radius flex h-full cursor-pointer items-center px-1 text-[20px] transition-colors"
+            class="ep-device-item rounded-$ep-radius flex h-full cursor-pointer items-center px-1 text-[length:var(--ep-icon-lg)] transition-colors"
             :class="{ checked: item.key === selectedKey }"
             @click="handleSetCanvas(item.key)"
           >

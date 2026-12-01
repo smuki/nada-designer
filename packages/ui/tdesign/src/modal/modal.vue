@@ -65,6 +65,7 @@ function updateVisible(value: boolean) {
 <template>
   <TDialog
     v-bind="dialogProps"
+    class="ep-tdesign-modal"
     :visible="props.modelValue"
     :header="dialogHeader"
     :width="props.width"

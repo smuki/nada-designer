@@ -186,7 +186,7 @@ onUnmounted(() => {
           :key="item.id"
         >
           <li
-            class="ep-action-item flex-center h-10 w-10 text-[20px]"
+            class="ep-action-item flex-center h-10 w-10 text-[length:var(--ep-icon-lg)]"
             :class="{ checked: isItemActive(item, index) }"
             :data-activity-id="item.id"
             @click="handleClick(item, index)"

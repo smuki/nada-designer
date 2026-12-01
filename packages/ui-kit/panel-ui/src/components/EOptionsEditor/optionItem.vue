@@ -69,7 +69,7 @@ function handleRemove(index: number) {
             ? 'grid-cols-[16px_auto_auto_16px_16px]'
             : 'grid-cols-[16px_auto_auto_16px]'
         "
-        class="option-item text-16px text-$ep-text-secondary mb-2 grid items-center gap-2"
+        class="option-item text-$ep-text-secondary mb-2 grid items-center gap-2 text-[length:var(--ep-icon-md)]"
       >
         <NadaIcon class="handle mr-2 cursor-move" name="icon--nada--drag" />
         <Input

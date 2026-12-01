@@ -175,7 +175,7 @@ onUnmounted(() => {
 
 .ep-collapse-panel__title {
   font-weight: 500;
-  font-size: 14px;
+  font-size: var(--ep-text-md);
   color: var(--ep-text-main);
 }
 
@@ -185,7 +185,7 @@ onUnmounted(() => {
   justify-content: center;
   margin-left: 8px;
   transition: transform 0.3s ease;
-  font-size: 12px;
+  font-size: var(--ep-icon-sm);
 }
 
 .ep-collapse-panel__arrow--active {

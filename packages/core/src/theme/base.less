@@ -1,8 +1,21 @@
 :root {
+  // 字体
+  --ep-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
   // 字体大小
   --ep-text-sm: 12px;
   --ep-text-md: 14px;
   --ep-text-lg: 16px;
+  // 行高
+  --ep-line-height: 22px;
+  --ep-line-height-lg: 24px;
+  // 图标大小（随文字变量缩放）
+  --ep-icon-sm: calc(var(--ep-text-sm) + 0px); // 12px
+  --ep-icon-md: calc(var(--ep-text-md) + 2px); // 16px
+  --ep-icon-lg: calc(var(--ep-text-lg) + 4px); // 20px
+  // 等宽字体（Monaco 源码 / 脚本编辑器）
+  --ep-font-family-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  --ep-editor-font-size: 13px;
   // 圆角
   --ep-radius: 6px;
   /* 背景色 */

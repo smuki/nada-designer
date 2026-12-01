@@ -113,7 +113,7 @@ function handleDelete(index: number) {
       <div
         v-for="(item, index) in innerValue"
         :key="item.id"
-        class="ep-col-editor-item text-16px text-$ep-text-secondary mb-2 grid grid-cols-[16px_auto_16px] items-center gap-2"
+        class="ep-col-editor-item text-$ep-text-secondary mb-2 grid grid-cols-[16px_auto_16px] items-center gap-2 text-[length:var(--ep-icon-md)]"
       >
         <NadaIcon class="handle mr-2 cursor-move" name="icon--nada--drag" />
         <Number

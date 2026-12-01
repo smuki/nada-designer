@@ -321,6 +321,7 @@ if (!ok) {
   // 之后可 showActivitybar / showRightSidebar
   ```
 - **主题**：设计器样式基于 CSS 变量（`--ep-*`），可在宿主全局覆盖；暗黑模式参考文档「暗黑模式」。
+- **字体**：设计器自身文字统一走 `--ep-font-family` / `--ep-text-sm/md/lg` / `--ep-line-height`，图标走 `--ep-icon-sm/md/lg`（随文字变量缩放）；画布内控件字体：element-plus / tdesign 适配包已内置跟随，antd / naive-ui 用 `createDesignerFontTheme()` 包一层 Provider（详见「自定义主题」文档）。
 - 头部只保留自己的按钮时，可用 `hiddenHeader` + 自定义外部工具栏，通过 ref 调 `save()` / `getData()`。
 
 ## 14. 常见问题

@@ -2,6 +2,23 @@
 @import "./theme/application.less";
 @import "./components/designer/src/index.less";
 
+// 设计器 / 展示器根节点：统一字体族与行高（可被宿主覆盖 --ep-font-family / --ep-line-height）
+.ep-designer-main,
+.ep-builder-main {
+  font-family: var(--ep-font-family);
+  line-height: var(--ep-line-height);
+}
+
+// Teleport 到 body 的弹层（各 UI 库 Modal）同样使用设计器字体
+.ep-modal-ant,
+.ep-el-modal,
+.ep-modal-n,
+.ep-tdesign-modal {
+  font-family: var(--ep-font-family);
+  font-size: var(--ep-text-md);
+  line-height: var(--ep-line-height);
+}
+
 // iconfont 图标样式
 .iconfont {
   font-family: "nada-iconfont", "iconfont" !important;

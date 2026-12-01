@@ -5,6 +5,7 @@ import { nextTick, onMounted, ref, watch } from 'vue';
 
 import { NadaIcon } from '@nada-designer/base-ui';
 import { useTheme } from '@nada-designer/hooks';
+import { getDesignerMonoFontTokens } from '@nada-designer/utils';
 import * as monaco from 'monaco-editor';
 
 const props = withDefaults(
@@ -102,7 +103,10 @@ function insertText(text: string) {
 }
 
 onMounted(() => {
+  const monoFont = getDesignerMonoFontTokens();
   monacoEditor = monaco.editor.create(editContainer.value as HTMLElement, {
+    fontFamily: monoFont.fontFamily,
+    fontSize: monoFont.fontSize,
     value: getValue(),
     ...props.config,
     automaticLayout: true,

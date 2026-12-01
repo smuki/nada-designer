@@ -1,10 +1,12 @@
 import type { PluginManager } from '@nada-designer/manager';
 import type { SetupConfig } from '@nada-designer/types';
+import type { DesignerFontTokens } from '@nada-designer/utils';
 
 import { watchEffect } from 'vue';
 
 // 注册naive-ui
 import { pluginManager as pManager } from '@nada-designer/manager';
+import { getDesignerFontTokens } from '@nada-designer/utils';
 import { createDiscreteApi } from 'naive-ui';
 
 import Button from './button';
@@ -123,4 +125,16 @@ export function setupNaiveUi(
 
   // ui初始化完成。
   pluginManager.designer.setInitialized(true);
+}
+
+/**
+ * 生成 naive-ui 的设计器字体主题
+ * @description 传给 `<n-config-provider :theme-overrides="createDesignerFontTheme()">`，
+ * 让画布内 naive-ui 控件与设计器外壳使用同一套字体
+ * @param tokens 需要覆盖的字体 token（可选）
+ */
+export function createDesignerFontTheme(
+  tokens: Partial<DesignerFontTokens> = {},
+): { common: DesignerFontTokens } {
+  return { common: { ...getDesignerFontTokens(), ...tokens } };
 }

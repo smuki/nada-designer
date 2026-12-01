@@ -41,7 +41,9 @@ function handleSave() {
       </slot>
     </div>
 
-    <div class="ep-header-item text-12px flex flex-1 justify-center">
+    <div
+      class="ep-header-item flex flex-1 justify-center text-[length:var(--ep-text-sm)]"
+    >
       <slot name="title">
         {{ designerProps.title }}
       </slot>
@@ -51,7 +53,7 @@ function handleSave() {
       <slot name="right-action">
         <div
           v-if="designerProps.readonly"
-          class="text-12px text-$ep-text-helper mr-2"
+          class="text-$ep-text-helper mr-2 text-[length:var(--ep-text-sm)]"
         >
           只读
         </div>

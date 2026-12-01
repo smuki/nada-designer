@@ -1,3 +1,11 @@
+// 画布 / 展示态统一字体：覆盖 tdesign 字体变量（跟随设计器主题变量）
+.ep-designer-main,
+.ep-builder-main {
+  --td-font-family: var(--ep-font-family);
+  --td-font-size-body-medium: var(--ep-text-md);
+  --td-line-height-body-medium: var(--ep-line-height);
+}
+
 .ep-designer-main {
   .t-input,
   .t-textarea,
@@ -74,7 +82,7 @@
       padding: 4px 8px;
       border-bottom: 1px dashed var(--td-component-stroke);
       color: var(--td-text-color-secondary);
-      font-size: 12px;
+      font-size: var(--ep-text-sm, 12px);
     }
 
     &__content {

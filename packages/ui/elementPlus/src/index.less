@@ -1,3 +1,12 @@
+// 画布 / 展示态统一字体：覆盖 element-plus 字体变量（跟随设计器主题变量）
+.ep-designer-main,
+.ep-builder-main {
+  --el-font-family: var(--ep-font-family);
+  --el-font-size-base: var(--ep-text-md);
+  --el-font-line-height-primary: var(--ep-line-height);
+  --el-form-label-font-size: var(--ep-text-md);
+}
+
 .ep-designer-main {
   .el-input {
     width: 100% !important;

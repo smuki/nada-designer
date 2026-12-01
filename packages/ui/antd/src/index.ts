@@ -1,10 +1,12 @@
 import type { PluginManager } from '@nada-designer/manager';
 import type { SetupConfig } from '@nada-designer/types';
+import type { DesignerFontTokens } from '@nada-designer/utils';
 
 import { watchEffect } from 'vue';
 
 // 注册ant-design-vue ui
 import { pluginManager as pManager } from '@nada-designer/manager';
+import { getDesignerFontTokens } from '@nada-designer/utils';
 import { message, version } from 'ant-design-vue';
 
 import Button from './button';
@@ -152,4 +154,16 @@ export function setupAntd(
 
   // ui初始化完成。
   pluginManager.designer.setInitialized(true);
+}
+
+/**
+ * 生成 ant-design-vue 的设计器字体主题
+ * @description 传给 `<ConfigProvider :theme="createDesignerFontTheme()">`，
+ * 让画布内 antd 控件与设计器外壳使用同一套字体
+ * @param tokens 需要覆盖的字体 token（可选）
+ */
+export function createDesignerFontTheme(
+  tokens: Partial<DesignerFontTokens> = {},
+): { token: DesignerFontTokens } {
+  return { token: { ...getDesignerFontTokens(), ...tokens } };
 }

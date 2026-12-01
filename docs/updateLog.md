@@ -1,3 +1,14 @@
+## 未发布
+
+### ✨ Feat
+
+- 画布内表单控件字体统一：element-plus / tdesign 适配包内置容器级字体变量覆盖；ant-design-vue / naive-ui 适配包新增 `createDesignerFontTheme()` 帮助函数
+- 设计器字体统一：新增 `--ep-font-family` / `--ep-line-height` / `--ep-icon-sm/md/lg` 变量，设计器与 Builder 根节点统一字体族与行高；剩余硬编码文字字号与图标字号收敛到变量（`--ep-text-*` / `--ep-icon-*`），调用端覆盖变量即可统一设计器字体
+- Teleport 弹层（各 UI 库 Modal / Tooltip）统一字体族与行高；Monaco 源码 / 脚本编辑器跟随 `--ep-font-family-mono` / `--ep-editor-font-size`
+
+### 📖 Docs
+
+- 「自定义主题」与「EDesigner 接入说明书」补充字体 / 字号统一说明
 ## 1.1.22（2026-11-30）
 
 ### 🐛 Bug Fixes
@@ -14,6 +25,8 @@
 ### 🐛 Bug Fixes
 
 - 修复只读模式下「样式」「事件」页签仍可编辑的问题（属性 / 样式 / 事件面板统一只读）
+
+- Teleport 弹层（各 UI 库 Modal / Tooltip）统一字体族与行高；Monaco 源码 / 脚本编辑器跟随 `--ep-font-family-mono` / `--ep-editor-font-size`
 
 ### 📖 Docs
 
@@ -51,6 +64,8 @@
 ### ✅ Tests
 
 - 新增/更新受控模式、业务字段白名单、组件面板、属性面板等测试（35 个测试文件 / 282 个用例）
+
+- Teleport 弹层（各 UI 库 Modal / Tooltip）统一字体族与行高；Monaco 源码 / 脚本编辑器跟随 `--ep-font-family-mono` / `--ep-editor-font-size`
 
 ### 📖 Docs
 

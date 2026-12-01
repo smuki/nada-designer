@@ -16,6 +16,7 @@
 
 .ep-tooltip {
   position: fixed;
+  font-family: var(--ep-font-family);
   z-index: @tooltip-zindex;
   max-width: @tooltip-max-width;
   pointer-events: none;
@@ -61,7 +62,7 @@
     background-color: @tooltip-bg;
     border-radius: @tooltip-radius;
     box-shadow: @tooltip-shadow;
-    font-size: 12px;
+    font-size: var(--ep-text-sm);
   }
 
   // 位置
