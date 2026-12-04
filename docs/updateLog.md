@@ -2,9 +2,15 @@
 
 ### ✨ Feat
 
+- 新增**引用型字段（ref-select）**：业务字段 `type: 'ref'` + `entity` 自动映射到 tdesign `ref-select`（平铺 + 搜索 + 多选 + 分页「加载更多」+ 只读展示）；其余 UI 库按降级链回落 `select`，不丢字段
+- `EDesigner` / `EBuilder` 新增 `refSources` 属性：支持适配器数组（`RefAdapter[]`）与 `entity → 接口` 配置表（`{ baseURL, entities }`，含 `list` / `search` / `resolve`、`pagination`、`dataPath` / `map`），也支持 `registerRefSource()` 全局注册；设计器不内置任何业务接口与后端地址
+- 引用字段值协议：`formData` 只存裸 id（`string` / `string[]`，提交口径），内部按 id 归一；读侧兼容对象 / `id:name` / 数字；名称 / 编码 / 停用 / 删除由批量 `resolve(ctx, ids)` 回填 + 进程内值对象缓存还原（默认 `resolveStrategy: 'auto'`，完整对象零请求）
+- 引用候选支持远程搜索与分页（按 `total` 推算是否还有更多），已选但不在候选中的值置顶合并展示、候选刷新不清值；四态标记、`dependence` 依赖刷新（响应式 watch + 竞态丢弃）、实体未注册适配器 / `resolve` 失败等降级行为按 `specs/ref-field.md` §5.2 落地
+- 引用字段属性面板：新增 `ERefDependenceEditor`（依赖字段多选）与引用配置项（多选 / 编码 / 全路径 / 候选范围 / 停用数据 / 回填策略）
 - 画布内表单控件字体统一：element-plus / tdesign 适配包内置容器级字体变量覆盖；ant-design-vue / naive-ui 适配包新增 `createDesignerFontTheme()` 帮助函数
 - 设计器字体统一：新增 `--ep-font-family` / `--ep-line-height` / `--ep-icon-sm/md/lg` 变量，设计器与 Builder 根节点统一字体族与行高；剩余硬编码文字字号与图标字号收敛到变量（`--ep-text-*` / `--ep-icon-*`），调用端覆盖变量即可统一设计器字体
 - Teleport 弹层（各 UI 库 Modal / Tooltip）统一字体族与行高；Monaco 源码 / 脚本编辑器跟随 `--ep-font-family-mono` / `--ep-editor-font-size`
+- 四套组件库新增**备注组件（remark）**：默认 2 行起、随内容自动增高（到最大行后内部滚动）、禁止手动 resize；支持最大长度 / 字数统计 / 只读 / 禁用 / 隐藏 / 校验。与 `textarea` 并存，供静态表单与宿主 schema 使用（受控模式的业务字段映射不变，备注字段仍按 `text → input`）
 
 ### 🐛 Bug Fixes
 
@@ -13,6 +19,9 @@
 
 - 「自定义主题」与「EDesigner 接入说明书」补充字体 / 字号统一说明
 - 新增四套 UI 库字体一致性截图回归脚本与基线（specs/font-regression，含 8 张截图与计算样式快照）
+- 新增《引用型字段（ref-select）接入指南》：配置表 / 适配器两种接入口径、`resolve` 返回契约、值协议（存裸 id）、回填策略、分页与已选值处理、降级矩阵
+- 新增示例「设计器 → 引用型字段」（4 类实体 + mock 适配器 + 回填演示，右侧实时展示 formData 裸 id）
+
 ## 1.1.22（2026-11-30）
 
 ### 🐛 Bug Fixes

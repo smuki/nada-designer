@@ -212,7 +212,7 @@ EDesigner setup 时（packages/core/src/components/designer/src/designer.vue:44�
 | ID | 用例 | 断言 |
 |---|---|---|
 | TC-C01 | type 唯一且 kebab-case | 遍历所有 `defaultSchema.type`，无重复、匹配 `/^[a-z][a-z0-9-]*$/` |
-| TC-C02 | type 跨库同名 | **核心表单类** type 集合与其它适配器一致（`input/select/form/form-item/textarea/input-number/checkbox/radio/switch/slider/date-picker`），布局与复杂件允许差异 |
+| TC-C02 | type 跨库同名 | **核心表单类** type 集合与其它适配器一致（`input/select/form/form-item/textarea/remark/input-number/checkbox/radio/switch/slider/date-picker`），布局与复杂件允许差异 |
 | TC-C03 | input 标记正确 | 表单控件 `defaultSchema.input === true`；布局件（row/col/card/tabs/modal）不为 true |
 | TC-C04 | 懒加载 | `typeof component === 'function'` |
 | TC-C05 | 分组合法 | `groupName` ∈ `{表单, 布局}`（`form-item` 例外：必须无 groupName） |
@@ -369,7 +369,7 @@ packages/ui/<lib>/src/__test__/
 | 分类 | type | 是否硬契约 |
 |---|---|---|
 | 外壳 | `input` `select` `button` `modal` `radio` `number` `form-item` | **强制** |
-| 画布-表单 | `form` `textarea` `input-number` `checkbox` `switch` `slider` `date-picker` | 强制（缺则面板少件，schema 迁移不完整） |
+| 画布-表单 | `form` `textarea` `remark` `input-number` `checkbox` `switch` `slider` `date-picker` | 强制（缺则面板少件，schema 迁移不完整） |
 | 画布-布局 | `row` `card` `tabs` `tab-pane` `modal` | 强制 |
 | 画布-布局（子组件） | `col` | 强制但**无 `groupName`**（由 `row` 创建，不出现在面板） |
 | 画布-复杂 | `cascader` `color-picker` `time-picker` `upload-image` `upload-file` | 强烈建议 |

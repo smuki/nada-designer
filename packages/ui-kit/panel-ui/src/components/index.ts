@@ -3,6 +3,7 @@ import type { PluginManager } from '@nada-designer/manager';
 import { NadaNode } from '@nada-designer/base-ui';
 
 import EpField from './EpField';
+import ERefDependenceEditor from './ERefDependenceEditor';
 import MonacoEditor from './MonacoEditor';
 import Page from './Page';
 
@@ -52,7 +53,7 @@ export function setupComponent(pluginManager: PluginManager): void {
 
   pluginManager.component.add('NadaNode', NadaNode);
 
-  const componentArray = [MonacoEditor, EpField];
+  const componentArray = [MonacoEditor, EpField, ERefDependenceEditor];
 
   setupPage(pluginManager);
 

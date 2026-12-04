@@ -11,6 +11,7 @@ import DatePicker from '../date-picker/date-picker';
 import InputNumber from '../input-number/input-number.vue';
 import Input from '../input/input.vue';
 import Radio from '../radio/radio.vue';
+import Remark from '../remark/remark.vue';
 import Select from '../select/select.vue';
 import Slider from '../slider/slider.vue';
 import Switch from '../switch/switch.vue';
@@ -41,6 +42,13 @@ const CASES: Case[] = [
     cls: 't-textarea',
     props: {},
     type: 'textarea',
+    value: 'abc',
+  },
+  {
+    Comp: Remark,
+    cls: 't-textarea',
+    props: {},
+    type: 'remark',
     value: 'abc',
   },
   {
@@ -155,9 +163,12 @@ describe('v-model 双向绑定', () => {
 
   it('switch：选中态由 modelValue 决定，点击后派发布尔值', async () => {
     const onUpdate = vi.fn();
-    const wrapper = mountControl(CASES[6], {
-      'onUpdate:modelValue': onUpdate,
-    });
+    const wrapper = mountControl(
+      CASES.find((item) => item.type === 'switch')!,
+      {
+        'onUpdate:modelValue': onUpdate,
+      },
+    );
 
     expect(wrapper.html()).toContain('t-is-checked');
 
@@ -182,7 +193,7 @@ describe('属性透传', () => {
   });
 
   it('select：options 透传到 TSelect', () => {
-    const wrapper = mountControl(CASES[3]);
+    const wrapper = mountControl(CASES.find((item) => item.type === 'select')!);
     const select = wrapper.findComponent({ name: 'TSelect' });
     expect(select.props('options')).toEqual([{ label: 'A', value: 'a' }]);
   });

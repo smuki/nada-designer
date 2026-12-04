@@ -106,6 +106,10 @@ export default defineConfig({
               text: '受控字段模式',
             },
             {
+              link: '/guide/components/refField',
+              text: '引用型字段（ref-select）',
+            },
+            {
               link: '/guide/components/EBuilder',
               text: 'Builder 生成器',
             },

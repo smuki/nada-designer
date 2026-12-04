@@ -5,11 +5,16 @@ import type {
   PropertyType,
 } from '@nada-designer/types';
 
+import { resolveRefWidgetType } from '../ref/entity';
 import { deepClone, findSchemas, getMatchedById } from './data';
 import { isValidSchemaName } from './string';
 
 /** 预设属性白名单的固定例外：宿主协议字段，不参与白名单过滤 */
-const PRESET_WHITELIST_EXCEPTIONS = new Set(['entity']);
+const PRESET_WHITELIST_EXCEPTIONS = new Set([
+  'dependence',
+  'dependenceCondition',
+  'entity',
+]);
 
 /**
  * 元数据数据类型 → 组件层 type
@@ -42,7 +47,7 @@ export function mapPropertyType(dataType: PropertyType): null | string {
 
 /**
  * 数据类型相关的预设属性
- * @description money / number 写 precision；ref 写 entity（白名单例外）；unit 不入 props
+ * @description money / number 写 precision；ref 写引用配置（entity 为白名单例外）；unit 不入 props
  * @param meta 业务字段元数据
  */
 export function getFieldPresets(meta: Property): Record<string, unknown> {
@@ -53,10 +58,50 @@ export function getFieldPresets(meta: Property): Record<string, unknown> {
   ) {
     presets.precision = meta.scale;
   }
-  if (meta.type === 'ref' && meta.entity) {
-    presets.entity = meta.entity;
+  if (meta.type === 'ref') {
+    if (meta.entity) presets.entity = meta.entity;
+    if (meta.multiple !== undefined) presets.multiple = meta.multiple;
+    if (meta.selectRange) presets.selectRange = meta.selectRange;
+    if (meta.dependence?.length) presets.dependence = meta.dependence;
+    if (meta.dependenceCondition) {
+      presets.dependenceCondition = meta.dependenceCondition;
+    }
+    if (meta.hideCode !== undefined) presets.hideCode = meta.hideCode;
+    if (meta.showFullPath !== undefined)
+      presets.showFullPath = meta.showFullPath;
+    if (meta.onlyBelongDepartment !== undefined) {
+      presets.onlyBelongDepartment = meta.onlyBelongDepartment;
+    }
+    if (meta.allowUseDeactivatedData !== undefined) {
+      presets.allowUseDeactivatedData = meta.allowUseDeactivatedData;
+    }
+    if (meta.resolveStrategy) presets.resolveStrategy = meta.resolveStrategy;
   }
   return presets;
+}
+
+/** 业务字段 → 组件 type 的解析选项 */
+export interface ResolvePropertyComponentOptions {
+  /** 当前 UI 库是否存在该组件（用于 ref 组件的降级链：ref-select → select） */
+  hasComponent?: (type: string) => boolean;
+}
+
+/**
+ * 解析业务字段最终使用的组件 type
+ * @description ref 走引用组件解析（含降级链），其余走 mapPropertyType（规格 §5 / §6.3.1）
+ * @param meta 业务字段元数据
+ * @param options 解析选项
+ */
+export function resolvePropertyComponentType(
+  meta: Property,
+  options: ResolvePropertyComponentOptions = {},
+): null | string {
+  if (meta.type === 'ref') {
+    return resolveRefWidgetType(meta.entity, {
+      hasComponent: options.hasComponent,
+    });
+  }
+  return mapPropertyType(meta.type);
 }
 
 /**

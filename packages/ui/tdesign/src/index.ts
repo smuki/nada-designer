@@ -23,6 +23,8 @@ import Input from './input';
 import InputNumber from './input-number';
 import Modal from './modal';
 import Radio from './radio';
+import RefSelect from './ref-select';
+import Remark from './remark';
 import Row from './row';
 import Select from './select';
 import Slider from './slider';
@@ -55,11 +57,13 @@ export function setupTDesign(
     FormItem,
     Input,
     Textarea,
+    Remark,
     InputNumber,
     Radio,
     Checkbox,
     DatePicker,
     Select,
+    RefSelect,
     Switch,
     ColorPicker,
     Cascader,

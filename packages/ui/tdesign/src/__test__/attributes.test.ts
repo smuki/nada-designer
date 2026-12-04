@@ -5,6 +5,7 @@ import {
   Button as TButton,
   Input as TInput,
   RadioGroup as TRadioGroup,
+  Textarea as TTextarea,
 } from 'tdesign-vue-next';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -12,6 +13,7 @@ import Button from '../button/button.vue';
 import Input from '../input/input.vue';
 import Select from '../select/select.vue';
 import Radio from '../radio/radio.vue';
+import Remark from '../remark/remark.vue';
 import Switch from '../switch/switch.vue';
 import { sanitizeAttrs } from '../utils/attrs';
 
@@ -129,6 +131,35 @@ describe('属性兼容：旧库枚举值归一化', () => {
     const select = wrapper.findComponent({ name: 'TSelect' });
     expect(select.props('clearable')).toBe(true);
     expect(select.props('size')).toBe('large');
+  });
+});
+
+describe('备注组件：canonical props 归一化', () => {
+  it('autosize / minRows / maxRows 映射为 TDesign autosize 对象，maxlength 透传', () => {
+    const wrapper = mount(Remark as any, {
+      attrs: {
+        autosize: true,
+        maxRows: 5,
+        maxlength: 20,
+        minRows: 2,
+        modelValue: '备注',
+      },
+      props: { componentSchema: schema('remark') },
+    });
+
+    const textarea = wrapper.findComponent(TTextarea);
+    expect(textarea.exists()).toBe(true);
+    expect(textarea.props('autosize')).toEqual({ maxRows: 5, minRows: 2 });
+    expect(textarea.props('maxlength')).toBe(20);
+  });
+
+  it('autosize=false 时不启用自动高度', () => {
+    const wrapper = mount(Remark as any, {
+      attrs: { autosize: false, modelValue: '' },
+      props: { componentSchema: schema('remark') },
+    });
+
+    expect(wrapper.findComponent(TTextarea).props('autosize')).toBe(false);
   });
 });
 

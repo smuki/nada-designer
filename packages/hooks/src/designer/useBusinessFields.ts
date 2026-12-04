@@ -13,7 +13,7 @@ import {
   findSchemas,
   hasFieldInScope,
   isValidSchemaName,
-  mapPropertyType,
+  resolvePropertyComponentType,
   resolveScopeNode,
 } from '@nada-designer/utils';
 
@@ -114,7 +114,18 @@ export function validateProperty(
       return;
     }
 
-    const componentType = mapPropertyType(type);
+    const componentType = resolvePropertyComponentType(
+      {
+        field,
+        label: typeof meta.label === 'string' ? meta.label : field,
+        type,
+      },
+      {
+        hasComponent: getComponentConfig
+          ? (type_: string) => Boolean(getComponentConfig(type_))
+          : undefined,
+      },
+    );
     if (!componentType) {
       issues.push({ field, message: '该数据类型暂不支持，已跳过' });
       return;
@@ -291,7 +302,11 @@ export function useBusinessFields(
    * @param scopeId 作用域节点 id
    */
   function buildNode(meta: Property, scopeId: string): ComponentSchema | null {
-    const componentType = mapPropertyType(meta.type);
+    const componentType = resolvePropertyComponentType(meta, {
+      hasComponent: options.getComponentConfig
+        ? (type: string) => Boolean(options.getComponentConfig?.(type))
+        : undefined,
+    });
     if (!componentType) return null;
 
     const config = options.getComponentConfig?.(componentType);

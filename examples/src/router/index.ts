@@ -49,6 +49,14 @@ export const frameworkRoutes = [
         },
       },
       {
+        path: 'refFields',
+        name: 'refFields',
+        component: () => import('@/views/designer/refFields/index.vue'),
+        meta: {
+          title: '引用型字段',
+        },
+      },
+      {
         path: 'readonly',
         name: 'readonly',
         component: () => import('@/views/designer/readonly/index.vue'),

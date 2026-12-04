@@ -6,6 +6,7 @@ import {
   getFieldPresets,
   hasFieldInScope,
   mapPropertyType,
+  resolvePropertyComponentType,
   resolveScopeNode,
   rewriteComponentRefs,
   validateControlledPage,
@@ -255,5 +256,116 @@ describe('validateControlledPage 函数测试', () => {
     );
 
     expect(issues.some((item) => item.type === 'duplicateId')).toBe(true);
+  });
+});
+
+describe('resolvePropertyComponentType（ref 引用组件与降级链）', () => {
+  it('非 ref 类型沿用 mapPropertyType', () => {
+    expect(
+      resolvePropertyComponentType({ field: 'a', label: 'A', type: 'text' }),
+    ).toBe('input');
+    expect(
+      resolvePropertyComponentType({ field: 'a', label: 'A', type: 'money' }),
+    ).toBe('number');
+  });
+
+  it('ref 按实体族选组件；当前库缺组件时降级', () => {
+    expect(
+      resolvePropertyComponentType(
+        {
+          entity: 'organization.Staff',
+          field: 'staff',
+          label: '人员',
+          type: 'ref',
+        },
+        { hasComponent: (type) => type === 'ref-staff' || type === 'ref-select' },
+      ),
+    ).toBe('ref-staff');
+
+    expect(
+      resolvePropertyComponentType(
+        {
+          entity: 'organization.Staff',
+          field: 'staff',
+          label: '人员',
+          type: 'ref',
+        },
+        { hasComponent: (type) => type === 'ref-select' },
+      ),
+    ).toBe('ref-select');
+
+    expect(
+      resolvePropertyComponentType(
+        {
+          entity: 'organization.Staff',
+          field: 'staff',
+          label: '人员',
+          type: 'ref',
+        },
+        { hasComponent: () => false },
+      ),
+    ).toBe('select');
+  });
+});
+
+describe('ref 预设属性', () => {
+  it('完整引用配置写入预设 props', () => {
+    expect(
+      getFieldPresets({
+        allowUseDeactivatedData: true,
+        dependence: [{ field: 'department' }],
+        dependenceCondition: 'AND',
+        entity: 'organization.Staff',
+        field: 'staff',
+        hideCode: true,
+        label: '人员',
+        multiple: true,
+        onlyBelongDepartment: true,
+        resolveStrategy: 'always',
+        selectRange: 'department',
+        showFullPath: true,
+        type: 'ref',
+      }),
+    ).toEqual({
+      allowUseDeactivatedData: true,
+      dependence: [{ field: 'department' }],
+      dependenceCondition: 'AND',
+      entity: 'organization.Staff',
+      hideCode: true,
+      multiple: true,
+      onlyBelongDepartment: true,
+      resolveStrategy: 'always',
+      selectRange: 'department',
+      showFullPath: true,
+    });
+  });
+
+  it('白名单过滤时 entity / dependence 例外保留', () => {
+    const node = buildFieldSchema({
+      allowedProps: ['multiple'],
+      base: {
+        field: 'ref-select',
+        input: true,
+        label: '引用选择器',
+        props: {},
+        type: 'ref-select',
+      },
+      meta: {
+        dependence: [{ field: 'department' }],
+        entity: 'organization.Staff',
+        field: 'staff',
+        label: '人员',
+        hideCode: true,
+        multiple: true,
+        type: 'ref',
+      },
+      scopeId: 'root',
+    });
+
+    expect(node?.props).toEqual({
+      dependence: [{ field: 'department' }],
+      entity: 'organization.Staff',
+      multiple: true,
+    });
   });
 });

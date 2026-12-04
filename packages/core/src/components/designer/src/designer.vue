@@ -16,12 +16,14 @@ import {
   createEventBus,
   DESIGNER_CONTEXT_KEY,
   providePageManager,
+  provideRefSourceRegistry,
   useBusinessFields,
   useStore,
 } from '@nada-designer/hooks';
 import { pluginManager } from '@nada-designer/manager';
 import { setupPanel } from '@nada-designer/panel-ui';
 import {
+  createRefSourceRegistry,
   deepClone,
   findSchemas,
   loadAsyncComponent,
@@ -183,6 +185,12 @@ provide(DESIGNER_CONTEXT_KEY, {
   state,
 });
 providePageManager(pageManager);
+
+// 引用型字段数据源：有 prop 时创建实例级注册表并向下提供（画布 + 预览 EBuilder 继承）
+if (props.refSources) {
+  provideRefSourceRegistry(createRefSourceRegistry(props.refSources));
+}
+
 const designerRef = ref<HTMLElement | null>(null);
 
 /**

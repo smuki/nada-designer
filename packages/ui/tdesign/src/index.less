@@ -127,3 +127,63 @@
 .t-form .t-form__label {
   padding-right: 12px;
 }
+
+// 引用型字段（ref-select）只读展示：与编辑态共用 formatRefValue 的格式化结果，
+// 长名称 / 多值换行；空值弱化展示。四库统一使用 `.ep-ref-display` 类名。
+.ep-ref-display {
+  display: block;
+  width: 100%;
+  color: var(--td-text-color-primary);
+  line-height: var(--td-comp-size-m, 32px);
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.ep-ref-display--empty {
+  color: var(--td-text-color-placeholder);
+}
+
+// 引用型字段：多选标签过长时省略，避免撑破表单栅格
+.ep-ref-select {
+  width: 100%;
+
+  .t-tag {
+    max-width: 100%;
+  }
+
+  .t-tag__text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+// 分页「加载更多 / 加载中 / 没有更多」底部条
+.ep-ref-select__footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 0;
+  border-top: 1px solid var(--td-border-level-1-color, #e7e7e7);
+  color: var(--td-text-color-secondary);
+  font-size: var(--td-font-size-body-small, 12px);
+}
+
+.ep-ref-select__more,
+.ep-ref-select__retry {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--td-brand-color);
+  cursor: pointer;
+  font-size: inherit;
+}
+
+// 错误态：保留旧候选，提供重试入口（不清空已选值）
+.ep-ref-select__error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  color: var(--td-error-color, #d54941);
+  font-size: var(--td-font-size-body-small, 12px);
+}

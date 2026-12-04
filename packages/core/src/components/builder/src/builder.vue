@@ -5,6 +5,7 @@ import type {
   FieldStates,
   FormDataModel,
   PageSchema,
+  RefSourceInput,
 } from '@nada-designer/types';
 
 import {
@@ -24,10 +25,12 @@ import {
   provideBuilderDisabled,
   provideBuilderReadonly,
   providePageManager,
+  provideRefSourceRegistry,
 } from '@nada-designer/hooks';
 import { pluginManager } from '@nada-designer/manager';
 import { setupPage } from '@nada-designer/panel-ui';
 import {
+  createRefSourceRegistry,
   deepClone,
   deepCompareAndModify,
   findSchemas,
@@ -49,6 +52,8 @@ const props = defineProps<{
   pageSchema: null | PageSchema;
   /** 只读表单 */
   readonly?: boolean;
+  /** 引用型字段数据源（适配器数组 / 配置表）；不传时继承上层或全局注册表 */
+  refSources?: RefSourceInput;
   tableView?: boolean;
 }>();
 // 定义事件
@@ -137,6 +142,11 @@ provide(BUILDER_KEY, {
   slots: useSlots(),
 });
 providePageManager(pageManager);
+
+// 引用型字段数据源：有 prop 时创建实例级注册表并向下提供；无 prop 时继承上层 / 全局注册表
+if (props.refSources) {
+  provideRefSourceRegistry(createRefSourceRegistry(props.refSources));
+}
 
 provide(FORM_INSTANCES_KEY, formInstances);
 
